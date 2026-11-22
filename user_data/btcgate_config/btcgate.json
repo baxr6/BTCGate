@@ -1,0 +1,42 @@
+{
+  "btcgate": {
+    "source": {"signals": "binance"},
+    "trend": {"enabled": true},
+    "turbulence": {"enabled": true, "rolling": true},
+    "flow": {
+      "liquidations": true,
+      "crowd": true,
+      "taker": true,
+      "oi": false,
+      "source": "coinalyze",
+      "funding_history": true,
+      "funding_history_days": 200
+    },
+    "fast": {"enabled": true, "vol_z": 3.0, "vol_days": 25, "oi": true, "oi_z": 3.0, "oi_days": 30, "dir": true},
+    "footprint": {"enabled": true, "contested_cut": 0.0764, "forced": true},
+    "liquidations": {"record": true, "okx": true, "gate": true},
+    "dvol": {"enabled": true, "currency": "BTC", "hours": 6, "jump": 0.05},
+    "calendar": {"fomc": true, "us_open": true, "unlocks": true, "unlock_min": 0.05},
+    "announcements": {
+      "enabled": true,
+      "poll_secs": 60,
+      "upbit": true,
+      "hacks": true,
+      "block_longs": true,
+      "block_shorts": false,
+      "exit_longs": false,
+      "exit_shorts": false
+    },
+    "efficacy": {"enabled": true},
+    "hl_archive": {"enabled": true},
+    "probes": {"enabled": true},
+    "ledger": {"test_signals": false, "test_trades": false},
+    "alerts": {
+      "enabled": false,
+      "coins": [],
+      "signals": ["forced_dump", "catchup", "lock"],
+      "cooldown_min": 60,
+      "keyboard": [["/coin", "/watch", "/unwatch"], ["/watching", "/locks", "/help"]]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# data and runtime output never belong here
+data/
+*.sqlite
+*.sqlite-*
+*.feather
+*.parquet
+*.zip
+results/divergence_labelled_trades.csv
+results/ledger_report.csv

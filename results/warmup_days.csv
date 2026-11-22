@@ -1,0 +1,55 @@
+warmup_days,set,rule,days%,up15 lift,bigZ lift,coins agree
+14,majors 72,vol_z>=2,5.6,1.49,1.34,70/72
+14,majors 72,fund_z>=2,7.3,1.66,1.64,71/71
+14,majors 72,REL_HIGH,10.8,1.55,1.5,71/72
+14,binance new 28,vol_z>=2,5.4,1.36,0.91,25/28
+14,binance new 28,fund_z>=2,3.1,1.63,1.23,24/26
+14,binance new 28,REL_HIGH,7.6,1.45,1.06,25/28
+14,bybit new 20,vol_z>=2,4.5,1.54,1.47,17/20
+14,bybit new 20,fund_z>=2,1.5,1.46,1.0,1/6
+14,bybit new 20,REL_HIGH,5.7,1.48,1.31,16/20
+21,majors 72,vol_z>=2,5.6,1.49,1.34,70/72
+21,majors 72,fund_z>=2,7.2,1.66,1.65,71/71
+21,majors 72,REL_HIGH,10.8,1.55,1.5,71/72
+21,binance new 28,vol_z>=2,5.3,1.37,0.93,24/28
+21,binance new 28,fund_z>=2,3.1,1.66,1.24,24/26
+21,binance new 28,REL_HIGH,7.5,1.46,1.08,25/28
+21,bybit new 20,vol_z>=2,4.7,1.55,1.45,17/20
+21,bybit new 20,fund_z>=2,1.5,1.5,1.01,1/6
+21,bybit new 20,REL_HIGH,5.8,1.49,1.29,16/20
+30,majors 72,vol_z>=2,5.6,1.49,1.34,69/72
+30,majors 72,fund_z>=2,7.2,1.66,1.65,71/71
+30,majors 72,REL_HIGH,10.8,1.55,1.5,70/72
+30,binance new 28,vol_z>=2,5.3,1.37,0.93,25/28
+30,binance new 28,fund_z>=2,3.2,1.66,1.27,24/26
+30,binance new 28,REL_HIGH,7.6,1.47,1.09,25/28
+30,bybit new 20,vol_z>=2,4.6,1.56,1.53,16/20
+30,bybit new 20,fund_z>=2,1.5,1.53,0.98,2/6
+30,bybit new 20,REL_HIGH,5.7,1.5,1.36,15/20
+45,majors 72,vol_z>=2,5.6,1.49,1.34,70/72
+45,majors 72,fund_z>=2,7.1,1.66,1.66,71/71
+45,majors 72,REL_HIGH,10.7,1.55,1.51,71/72
+45,binance new 28,vol_z>=2,5.4,1.35,0.94,23/28
+45,binance new 28,fund_z>=2,3.3,1.68,1.26,24/26
+45,binance new 28,REL_HIGH,7.7,1.46,1.09,25/28
+45,bybit new 20,vol_z>=2,4.5,1.57,1.6,18/20
+45,bybit new 20,fund_z>=2,1.4,1.52,1.09,2/6
+45,bybit new 20,REL_HIGH,5.6,1.52,1.44,16/20
+60,majors 72,vol_z>=2,5.6,1.5,1.35,70/72
+60,majors 72,fund_z>=2,7.0,1.67,1.67,71/71
+60,majors 72,REL_HIGH,10.7,1.56,1.52,71/72
+60,binance new 28,vol_z>=2,5.4,1.35,0.89,22/28
+60,binance new 28,fund_z>=2,3.4,1.71,1.27,24/26
+60,binance new 28,REL_HIGH,7.9,1.47,1.07,24/28
+60,bybit new 20,vol_z>=2,4.6,1.52,1.63,17/20
+60,bybit new 20,fund_z>=2,1.5,1.46,1.03,2/6
+60,bybit new 20,REL_HIGH,5.7,1.46,1.44,15/20
+90,majors 72,vol_z>=2,5.6,1.5,1.35,70/72
+90,majors 72,fund_z>=2,7.0,1.67,1.67,71/71
+90,majors 72,REL_HIGH,10.7,1.56,1.52,71/72
+90,binance new 28,vol_z>=2,5.4,1.35,0.89,22/28
+90,binance new 28,fund_z>=2,3.4,1.71,1.27,24/26
+90,binance new 28,REL_HIGH,7.9,1.47,1.07,24/28
+90,bybit new 20,vol_z>=2,4.6,1.52,1.63,17/20
+90,bybit new 20,fund_z>=2,1.5,1.46,1.03,2/6
+90,bybit new 20,REL_HIGH,5.7,1.46,1.44,15/20

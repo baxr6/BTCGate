@@ -1,0 +1,7 @@
+scope,feature,n hi/lo,up-down hi (pp),lo (pp),difference,p,coins same sign,eras
+all days,lq_long_z,58739/58774,1.1,-0.6,1.7,0.02,67/111,"{'2022-23': np.float64(1.2), '2024': np.float64(5.8), '2025-26': np.float64(-0.1)}"
+all days,lq_short_z,58690/58733,4.0,-2.9,6.8,0.02,91/111,"{'2022-23': np.float64(9.0), '2024': np.float64(16.2), '2025-26': np.float64(1.3)}"
+all days,lq_imb,57125/57168,2.8,-2.0,4.8,0.02,92/111,"{'2022-23': np.float64(6.9), '2024': np.float64(7.8), '2025-26': np.float64(1.0)}"
+HIGH turbulence,lq_long_z,10929/1854,4.5,7.3,-2.8,0.28,43/62,"{'2022-23': np.float64(9.2), '2024': np.float64(13.2), '2025-26': np.float64(-22.6)}"
+HIGH turbulence,lq_short_z,10987/2128,6.3,-2.8,9.1,0.02,45/62,"{'2022-23': np.float64(21.0), '2024': np.float64(34.2), '2025-26': np.float64(-4.0)}"
+HIGH turbulence,lq_imb,6338/3581,6.1,1.5,4.6,0.02,55/88,"{'2022-23': np.float64(21.8), '2024': np.float64(9.9), '2025-26': np.float64(2.6)}"

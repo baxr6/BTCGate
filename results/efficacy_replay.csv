@@ -1,0 +1,5 @@
+component,kind,sign,mu0,status now,rolling now,first DECAYING,first DEAD
+turbulence HIGH,lift,+,0.1113,WORKING,0.3658,-,-
+crowd_z,ic,+,0.0215,WORKING,0.0283,2024-11-24,-
+taker_z,ic,-,0.009,WORKING,0.0149,2024-02-25,2024-06-09
+direction_score,ic,-,0.0142,WORKING,0.0309,2024-08-11,-

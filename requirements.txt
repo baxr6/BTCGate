@@ -1,0 +1,8 @@
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+numba>=0.58          # optional, speeds up hysteresis/Hurst/BOCPD/HMM filter
+# optional research modules
+hmmlearn>=0.3        # BSD
+jumpmodels>=0.1      # Apache-2.0
+statsmodels>=0.14    # BSD-3 (benchmark only)
