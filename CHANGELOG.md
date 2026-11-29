@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-29 live worker cpu: open interest index, lighter candle sync (unreleased)
+
+- table oi gets an index on (pair, date). Its key is (date, pair), so every per-coin load scanned all coins' rows since
+  the start date (31 days x ~460 coins). Same rows back, about 7x faster. An older store gets the index on its next
+  open interest sync (a few seconds, once)
+- btcgate_bn_sync asks the store for the count and newest date only instead of loading the whole window of candles
+  every 5m step. Same fetch start for all 1,824 stored pair / timeframe series, 9x faster
+- on 153 coins the live worker went from 67 % to 25 % of one core, and the 5m pass from 166-224 s to 99-109 s
+- new test tests/test_oi_store.py
+
 ## 2026-11-16 docs: direction status, core64 on history (docs only, no version change)
 
 - README and HELP: the direction score no longer says "faded in 2025-26". On 2021-26 history (81 coins, every

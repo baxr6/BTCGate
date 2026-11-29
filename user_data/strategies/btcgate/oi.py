@@ -168,6 +168,8 @@ def btcgate_oi_store(db_path: str, pair: str, oi: pd.DataFrame) -> int:
     return 0
   with btcgate_db(db_path) as con:
     con.execute("create table if not exists oi (date text, pair text, open_interest real, primary key (date, pair))")
+    # loads ask by pair: the date-first key scans every coin's rows (an older store gets it on its next sync)
+    con.execute("create index if not exists oi_pair_date on oi (pair, date)")
     before = con.total_changes
     con.executemany(
       "insert or ignore into oi values (?,?,?)",

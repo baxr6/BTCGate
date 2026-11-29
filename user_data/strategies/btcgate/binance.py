@@ -149,9 +149,16 @@ def btcgate_bn_sync(db_path: str, pair: str, tf: str, days: float, now: pd.Times
   """keep `days` of closed candles current: from the last stored one (overlap 2) or the full window"""
   now = now or pd.Timestamp.now(tz="UTC")
   step = pd.Timedelta(minutes=TF_MINUTES[tf])
-  have = btcgate_bn_load(db_path, pair, tf, now - pd.Timedelta(days=days))
-  full = len(have) >= (pd.Timedelta(days=days) / step) * 0.95
-  start = have["date"].max() - 2 * step if full else now - pd.Timedelta(days=days)
+  since = now - pd.Timedelta(days=days)
+  try:  # count and newest only: loading the whole window every 5m step was most of the worker's cpu
+    with btcgate_db(db_path) as con:
+      have, newest = con.execute(
+        "select count(*), max(date) from kline where pair = ? and tf = ? and date >= ?", (pair, tf, str(since))
+      ).fetchone()
+  except Exception:  # noqa: BLE001  no table yet
+    have, newest = 0, None
+  full = have >= (pd.Timedelta(days=days) / step) * 0.95
+  start = pd.Timestamp(newest) - 2 * step if full else since
   return btcgate_bn_store(db_path, pair, tf, btcgate_bn_fetch(pair, tf, start, now))
 
 
