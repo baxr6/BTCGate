@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-11-29 live worker cpu: open interest index, lighter candle sync (unreleased)
+## v2.40.3 (2026-11-29) live worker cpu: open interest index, lighter candle sync
 
 - table oi gets an index on (pair, date). Its key is (date, pair), so every per-coin load scanned all coins' rows since
   the start date (31 days x ~460 coins). Same rows back, about 7x faster. An older store gets the index on its next
