@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased: live worker cpu, read cache for the stores
+
+- live mode keeps the last loaded candles (per pair and timeframe), open interest and funding (per pair) in memory.
+  Each 5m pass now reads only from the third newest cached row on, instead of re-reading and re-parsing the whole
+  window (10 to 800 days) about 7 times per coin. A count of the older rows catches a sync that filled a gap further
+  back, and then the whole window is read again. Same frames back as the uncached loaders, row for row
+- backtests read the stores exactly as before
+- new test tests/test_reads.py
+
 ## v2.40.3 (2026-11-29) live worker cpu: open interest index, lighter candle sync
 
 - table oi gets an index on (pair, date). Its key is (date, pair), so every per-coin load scanned all coins' rows since

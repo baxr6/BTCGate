@@ -97,6 +97,7 @@ from btcgate import (
   __version__ as BTCGATE_VERSION,
 )
 from btcgate.db import btcgate_db
+from btcgate.reads import BTCGateReads, btcgate_count
 from btcgate.book import (
   btcgate_book_alert,
   btcgate_book_closes,
@@ -337,6 +338,7 @@ class BTCGateEngine:
   def __init__(self, feed, settings: dict | None, live: bool, backtest: bool = False):
     self.feed, self.settings, self.live, self.backtest = feed, settings, live, backtest
     self.feeder = BTCGateFeeder()
+    self._reads = BTCGateReads() if live else None  # live: store reads read only the newest rows
 
   def btcgate_start(self) -> None:
     self.bg, unknown = btcgate_settings(self.settings)
@@ -1487,9 +1489,39 @@ class BTCGateEngine:
     if self.btcgate_src(pair) == "binance":
       live = self.live
       since = pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=self.BN_DAYS[timeframe]) if live else None
-      out = btcgate_bn_load(self.bn_db, pair, timeframe, since)
+      out = self.btcgate_bn_read(pair, timeframe, since) if live else btcgate_bn_load(self.bn_db, pair, timeframe, since)
       return out if len(out) else None
     return self.feed.candles(pair, timeframe)
+
+  # live store reads through the read cache (reads.py): same rows as the loaders, only the newest read each pass
+
+  def btcgate_bn_read(self, pair: str, timeframe: str, since: pd.Timestamp) -> DataFrame:
+    keep = pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=self.BN_DAYS[timeframe])
+    return self._reads.get(
+      ("kline", self.bn_db, pair, timeframe),
+      lambda start: btcgate_bn_load(self.bn_db, pair, timeframe, start),
+      lambda lo, hi: btcgate_count(self.bn_db, "kline", "pair = ? and tf = ?", (pair, timeframe), lo, hi),
+      since,
+      keep,
+    )
+
+  def btcgate_oi_read(self, db_path: str, pair: str, since: pd.Timestamp) -> DataFrame:
+    keep = pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=max(self.oi_days + 1, 31) + self.BN_DAYS["5m"])
+    return self._reads.get(
+      ("oi", db_path, pair),
+      lambda start: btcgate_oi_load(db_path, pair, start),
+      lambda lo, hi: btcgate_count(db_path, "oi", "pair = ?", (pair,), lo, hi),
+      since,
+      keep,
+    )
+
+  def btcgate_bn_funding_read(self, pair: str) -> DataFrame | None:
+    return self._reads.get(
+      ("funding", self.bn_db, pair),
+      lambda start: btcgate_bn_funding_load(self.bn_db, pair, start),
+      lambda lo, hi: btcgate_count(self.bn_db, "funding", "pair = ?", (pair,), lo, hi),
+      None,
+    )
 
   def btcgate_oi_db(self, pair: str) -> tuple[str, str]:
     """(db, exchange) holding this pair's open interest"""
@@ -1522,7 +1554,7 @@ class BTCGateEngine:
   def btcgate_funding(self, pair: str) -> DataFrame | None:
     """funding history, local file + live funding candles (binance source: its own funding history)"""
     if self.btcgate_src(pair) == "binance":
-      return btcgate_bn_funding_load(self.bn_db, pair)
+      return self.btcgate_bn_funding_read(pair) if self.live else btcgate_bn_funding_load(self.bn_db, pair)
     candles = self.feed.funding_candles(pair)
     sources = (self.btcgate_funding_seed(pair), self.feeder.btcgate_get_funding(pair), candles)
     frames = [src[["date", "open"]] for src in sources if src is not None and not src.empty]
@@ -1616,11 +1648,11 @@ class BTCGateEngine:
       return dataframe
     since = dataframe["date"].iloc[0]
     live = self.live
-    bars = btcgate_bn_load(self.bn_db, pair, "5m", since)
+    bars = self.btcgate_bn_read(pair, "5m", since) if live else btcgate_bn_load(self.bn_db, pair, "5m", since)
     if live and (bars.empty or bars["date"].max() < dataframe["date"].iloc[-1]):
       try:
         btcgate_bn_sync(self.bn_db, pair, "5m", self.BN_DAYS["5m"])
-        bars = btcgate_bn_load(self.bn_db, pair, "5m", since)
+        bars = self.btcgate_bn_read(pair, "5m", since)
       except Exception:  # noqa: BLE001
         pass
     sig = dataframe[["date"]].merge(bars, on="date", how="left")
@@ -1646,7 +1678,9 @@ class BTCGateEngine:
     dataframe["btcgate_fp_d15"] = contested["btcgate_fp_d15"].to_numpy()
     dataframe["btcgate_fp_contested"] = contested["btcgate_fp_contested"].to_numpy()
     if self.forced_on:
-      open_interest = btcgate_oi_load(self.btcgate_oi_db(pair)[0], pair, dataframe["date"].iloc[0] - pd.Timedelta(days=31))
+      since = dataframe["date"].iloc[0] - pd.Timedelta(days=31)
+      db_path = self.btcgate_oi_db(pair)[0]
+      open_interest = self.btcgate_oi_read(db_path, pair, since) if self.live else btcgate_oi_load(db_path, pair, since)
       forced = btcgate_forced(sig, candles_15m, taker, open_interest)
       for col in ("btcgate_forced", "btcgate_forced_z", "btcgate_forced_poi"):
         dataframe[col] = forced[col].to_numpy()
@@ -1679,7 +1713,8 @@ class BTCGateEngine:
       )
     if self.oi_on:
       since = dataframe["date"].iloc[0] - pd.Timedelta(days=self.oi_days + 1)
-      open_interest = btcgate_oi_load(self.btcgate_oi_db(pair)[0], pair, since)
+      db_path = self.btcgate_oi_db(pair)[0]
+      open_interest = self.btcgate_oi_read(db_path, pair, since) if self.live else btcgate_oi_load(db_path, pair, since)
       if len(open_interest):
         fast_oi = btcgate_fast_oi(sig, open_interest, self.oi_z, self.oi_days)
         dataframe["btcgate_f_oi_z"], dataframe["btcgate_f_oi"] = (

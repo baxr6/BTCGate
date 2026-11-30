@@ -235,11 +235,17 @@ def btcgate_bn_funding_sync(
     return con.total_changes - before
 
 
-def btcgate_bn_funding_load(db_path: str, pair: str) -> pd.DataFrame | None:
+def btcgate_bn_funding_load(db_path: str, pair: str, since: pd.Timestamp | None = None) -> pd.DataFrame | None:
   """funding in the layout the turbulence code expects: date, open (= rate)"""
   try:
     with btcgate_db(db_path) as con:
-      out = pd.read_sql("select date, rate as open from funding where pair = ? order by date", con, params=(pair,))
+      if since is None:
+        out = pd.read_sql("select date, rate as open from funding where pair = ? order by date", con, params=(pair,))
+      else:
+        out = pd.read_sql(
+          "select date, rate as open from funding where pair = ? and date >= ? order by date", con,
+          params=(pair, str(since)),
+        )
   except Exception:  # noqa: BLE001
     return None
   if out.empty:
