@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: live worker cpu, read cache for the stores
+## v2.40.4 (2026-11-30) live worker cpu, read cache for the stores
 
 - live mode keeps the last loaded candles (per pair and timeframe), open interest and funding (per pair) in memory.
   Each 5m pass now reads only from the third newest cached row on, instead of re-reading and re-parsing the whole

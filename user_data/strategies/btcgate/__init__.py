@@ -1,6 +1,6 @@
 """btcgate, causal crypto market regime labels for research and freqtrade"""
 
-__version__ = "2.40.3"
+__version__ = "2.40.4"
 from .regime import (
   RegimeConfig,
   btcgate_compute_regime,
